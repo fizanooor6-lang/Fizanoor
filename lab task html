@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Move Object with Keyboard</title>
+
+  <style>
+    body{
+      margin:0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      background:#222;
+      font-family:Arial, sans-serif;
+    }
+
+    .container{
+      width:700px;
+      height:500px;
+      background:#fff0f5;
+      border-radius:10px;
+      padding:20px;
+      box-sizing:border-box;
+    }
+
+    h2{
+      text-align:center;
+      color:#d63384;
+    }
+
+    .playground{
+      width:100%;
+      height:400px;
+      border:3px solid #d98ab5;
+      background:#f9dfe8;
+      position:relative;
+    }
+
+    /* Circle */
+    .circle{
+      width:80px;
+      height:80px;
+      background:blue;   /* Circle Color */
+      border-radius:50%;
+      position:absolute;
+      left:50px;
+      top:50px;
+    }
+
+    /* Triangle */
+    .triangle{
+      width:0;
+      height:0;
+      border-left:50px solid transparent;
+      border-right:50px solid transparent;
+      border-bottom:100px solid red;  /* Triangle Color */
+
+      position:absolute;
+      left:250px;
+      top:40px;
+    }
+
+    /* Square */
+    .square{
+      width:80px;
+      height:80px;
+      background:green;
+      position:absolute;
+      right:60px;
+      top:60px;
+    }
+
+    /* Movable Box */
+    .moveBox{
+      width:50px;
+      height:50px;
+      background:pink;
+      position:absolute;
+      left:275px;
+      top:170px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h2>Move the Object with Keyboard</h2>
+
+    <div class="playground">
+
+      <div class="circle"></div>
+
+      <div class="triangle"></div>
+
+      <div class="square"></div>
+
+      <div class="moveBox" id="box"></div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    let box = document.getElementById("box");
+
+    let x = 275;
+    let y = 170;
+
+    document.addEventListener("keydown", function(event){
+
+      let step = 10;
+
+      if(event.key === "ArrowUp"){
+        y -= step;
+      }
+
+      if(event.key === "ArrowDown"){
+        y += step;
+      }
+
+      if(event.key === "ArrowLeft"){
+        x -= step;
+      }
+
+      if(event.key === "ArrowRight"){
+        x += step;
+      }
+
+      box.style.left = x + "px";
+      box.style.top = y + "px";
+
+    });
+
+  </script>
+
+</body>
+</html>
